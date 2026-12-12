@@ -1,31 +1,15 @@
-# Project Screenshots
+# Screenshots
 
-This folder is intended for visual evidence of the SQL project, query execution, validation, and analytical outputs.
+This folder contains the three screenshots that were previously stored in the repository root. They have been moved here without changing their original filenames or image contents.
 
 ## Existing screenshots
-
-Three screenshots are currently stored in the repository root:
 
 - `Screenshot 2026-05-28 010830.png`
 - `Screenshot 2026-05-28 010918.png`
 - `Screenshot 2026-05-28 011007.png`
 
-They are preserved in their original locations. Move or upload copies into this folder only after confirming their content and preferred filenames.
+## Screenshot guidance
 
-## Suggested screenshot organization
+For future evidence uploads, use descriptive filenames and capture readable SQL statements, database/schema context, and result grids. Keep screenshots tied to real project execution; do not fabricate outputs or imply that a query was run when it was not.
 
-| Suggested file | Evidence to capture |
-|---|---|
-| `01-database-and-table-setup.png` | Database creation, tables and schema |
-| `02-data-validation-and-quality.png` | Row counts, null checks, key and relationship validation |
-| `03-business-analysis-queries.png` | Final SQL analysis queries and result sets |
-
-## Screenshot standards
-
-- Capture readable query text and result grids.
-- Include the database/schema context where relevant.
-- Avoid cropped or blurry evidence.
-- Do not fabricate query outputs or use screenshots from another project.
-- Use PNG format where possible.
-
-The suggested names are a guide for future uploads; the original screenshots have not been renamed.
+The existing images have not been assigned specific subject labels because their visual contents were not independently verified during this file-structure update.
