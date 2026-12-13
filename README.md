@@ -1,4 +1,4 @@
-# 🧸 Maven Fuzzy Factory — End-to-End E-Commerce SQL Analytics
+#  Maven Fuzzy Factory — End-to-End E-Commerce SQL Analytics
 
 **PostgreSQL | SQL Data Analytics | Database Design | Business Intelligence | Query Optimization**
 
