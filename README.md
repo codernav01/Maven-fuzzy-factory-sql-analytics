@@ -47,7 +47,6 @@ The analysis is designed to answer questions such as:
 | [Raw Data/](Raw%20Data/) | Original source CSV files, compressed website-session data, and data dictionary |
 | [SQL/](SQL/) | Main PostgreSQL project script and SQL-related files |
 | [Screenshots/](Screenshots/) | Screenshots documenting selected SQL outputs and project work |
-| [Project Documentation/](Project%20Documentation/) | Supporting project documentation |
 | [SQL/Maven_Fuzzy_Factory_SQL_Project.sql](SQL/Maven_Fuzzy_Factory_SQL_Project.sql) | Consolidated SQL workflow covering all six project stages |
 
 ## 📊 Dataset & Source Files
