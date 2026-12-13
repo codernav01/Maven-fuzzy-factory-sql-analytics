@@ -33,7 +33,7 @@ The analysis is designed to answer questions such as:
 - Which products are frequently purchased together?
 - Which marketing sources and campaigns generate orders and revenue?
 - How do conversion rates differ across traffic sources?
-- How does revenue vary between new and repeat-session customers?
+- How does revenue differ for orders attributed to new versus repeat website sessions?
 - Which customers fall into high-, medium-, and low-spending groups?
 - What are the highest-revenue days within each month?
 - How can database routines and constraints support refund data quality?
@@ -172,7 +172,7 @@ The SQL script includes eight business-focused analytical queries:
 | 4 | Cross-sell analysis | Examine products purchased together |
 | 5 | Traffic sources by revenue | Compare marketing source and campaign performance |
 | 6 | Conversion rate by traffic source | Evaluate session-to-order conversion |
-| 7 | Repeat vs. new session analysis | Compare order and revenue contribution |
+| 7 | New vs. repeat-session attribution | Compare order and revenue contribution by session type |
 | 8 | Clean vs. refunded orders | Understand refund-related order distribution |
 
 **SQL techniques:** INNER JOIN, LEFT JOIN, GROUP BY, aggregate functions, CASE expressions, COALESCE, NULLIF, and subqueries.
@@ -212,6 +212,16 @@ It also defines three refund-related triggers:
 3. **Refund-versus-item-price validation:** blocks a refund amount greater than the original item price.
 
 These definitions demonstrate PostgreSQL PL/pgSQL, trigger functions, parameterized procedures, and database-level data-quality controls. **Implementation caveat:** the procedure bodies currently contain bare `SELECT` statements. In PL/pgSQL, a query that returns rows must have an output destination; calling these procedures as written can fail with a “query has no destination for result data” error. Before presenting the procedures as fully runnable report routines, revise their output handling (for example, use `refcursor` outputs or implement them as set-returning functions) and test each call.
+
+### SQL validation notes
+
+Before treating every analytical output as a final business KPI, review the aggregation grain in the current script:
+
+- The monthly revenue query joins `orders` to `order_items` but sums the order-level `orders.price_usd`. Orders with multiple item rows can therefore be counted more than once. Aggregate from `orders` alone for order-level revenue, or aggregate item-level revenue from `order_items` consistently.
+- The clean-versus-refunded order query joins orders directly to refund rows. An order with multiple refund records can appear more than once. Aggregate refunds to one row per order or use an existence check before classifying orders.
+- The repeat/new analysis uses `is_repeat_session` from the session associated with an order. Treat this as session-based attribution, not a definitive customer-lifecycle classification.
+
+These are validation points in the current SQL implementation, not verified business findings.
 
 ### Step 6 — Performance Optimization & Indexing
 
