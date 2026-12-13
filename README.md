@@ -64,7 +64,7 @@ The repository's `Raw Data/` folder currently contains the following source asse
 | `orders.csv` | Order-level transactions |
 | `order_items.csv` | Individual items within orders |
 | `order_item_refunds.csv` | Refund transactions |
-| `website_sessions.zip` | Compressed website-session source data |
+| `website_sessions.zip` | Compressed website source data; inspect the archive to confirm which CSV files it contains |
 | `maven_fuzzy_factory_data_dictionary.csv` | Field definitions and table descriptions |
 
 The SQL script documents the expected dataset row counts:
@@ -89,7 +89,7 @@ Extract the ZIP file before loading the website-session data. For example, in Po
 Expand-Archive -Path ".\Raw Data\website_sessions.zip" -DestinationPath ".\Raw Data\"
 ```
 
-Follow the data dictionary to understand the columns, identifiers, and relationships before loading the source files.
+The current repository listing does not show a separate `website_pageviews.csv` file. However, the master SQL script expects both `website_sessions.csv` and `website_pageviews.csv`. After extraction, check whether both are present; obtain or add the missing pageviews CSV before running the full load if it is not in the archive. Follow the data dictionary to understand the columns, identifiers, and relationships before loading the source files.
 
 ---
 
@@ -211,7 +211,7 @@ It also defines three refund-related triggers:
 2. **Positive refund validation:** blocks refund amounts that are zero or negative.
 3. **Refund-versus-item-price validation:** blocks a refund amount greater than the original item price.
 
-These routines demonstrate PostgreSQL PL/pgSQL, trigger functions, parameterized procedures, and database-level data-quality controls.
+These definitions demonstrate PostgreSQL PL/pgSQL, trigger functions, parameterized procedures, and database-level data-quality controls. **Implementation caveat:** the procedure bodies currently contain bare `SELECT` statements. In PL/pgSQL, a query that returns rows must have an output destination; calling these procedures as written can fail with a “query has no destination for result data” error. Before presenting the procedures as fully runnable report routines, revise their output handling (for example, use `refcursor` outputs or implement them as set-returning functions) and test each call.
 
 ### Step 6 — Performance Optimization & Indexing
 
